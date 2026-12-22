@@ -1,27 +1,23 @@
-"""Entrypoint for the AI stocks versus Bitcoin bounty. Writes the call to entry.txt."""
-
-from pathlib import Path
 import os
+from pathlib import Path
 
-CHOSEN_LINE = "AI stocks win. They sell the power Bitcoin keeps begging the grid for."
+ENTRY_TEXT = "AI stocks win. They sell the power Bitcoin keeps begging the grid for."
 
 
-def find_output_folder() -> Path:
-    override = os.getenv("MAKEFUN_OUTPUT_DIR")
+def resolve_output_directory():
+    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if override:
         return Path(override)
-    system_dir = Path("/output")
-    if system_dir.is_dir():
-        return system_dir
     return Path(__file__).resolve().parent / "output"
 
 
-def write_entry() -> None:
-    folder = find_output_folder()
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(CHOSEN_LINE + "\n", encoding="utf-8", newline="\n")
-    print(CHOSEN_LINE)
+def write_and_print_entry():
+    """Write the entry text to entry.txt and print it to stdout."""
+    output_dir = resolve_output_directory()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY_TEXT + "\n", encoding="utf-8")
+    print(ENTRY_TEXT)
 
 
-write_entry()
+if __name__ == "__main__":
+    write_and_print_entry()
