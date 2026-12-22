@@ -1,4 +1,4 @@
-"""Entrypoint for the AI stocks versus Bitcoin bounty. Writes the chosen line to entry.txt."""
+"""Entrypoint for the AI stocks versus Bitcoin bounty. Writes the call to entry.txt."""
 
 from pathlib import Path
 import os
